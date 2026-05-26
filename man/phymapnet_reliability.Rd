@@ -13,7 +13,7 @@ phymapnet_reliability(
   epsilon1_range = seq(0, 1, by = 0.1),
   epsilon2_range = seq(0, 1, by = 0.1),
   kernels = c("gaussian"),
-  normalizations = c("log", "gmpr", "clr", "tss"),
+  normalizations = c("log", "clr", "tss"),
   consensus_cut = 0.5,
   prune_tree = TRUE,
   progress = TRUE,
@@ -23,7 +23,7 @@ phymapnet_reliability(
 \arguments{
 \item{otu}{samples x taxa matrix.}
 
-\item{tree}{phylo tree.}
+\item{tree}{\code{phylo} tree, or a named symmetric phylogenetic distance matrix.}
 
 \item{th_fixed}{fixed quantile threshold for sparsification across all models (e.g., 0.95).}
 
@@ -37,11 +37,12 @@ phymapnet_reliability(
 
 \item{kernels}{character vector: "gaussian" and/or "laplacian".}
 
-\item{normalizations}{character vector: subset of c("log","gmpr","clr","tss").}
+\item{normalizations}{character vector: subset of \code{c("log","clr","tss")}.}
 
 \item{consensus_cut}{reliability cutoff for binary consensus (default 0.5).}
 
-\item{prune_tree}{prune tree tips not in OTU.}
+\item{prune_tree}{prune tree tips not in OTU when \code{tree} is a phylogenetic
+tree; distance matrices are aligned directly.}
 
 \item{progress}{print progress every \code{progress_every} models.}
 

@@ -13,14 +13,15 @@ phymapnet_fit(
   epsilon2 = 0,
   kernel = c("gaussian", "laplacian"),
   th_sparsity = 0.95,
-  normalization = c("log", "gmpr", "clr", "tss"),
+  normalization = c("log", "clr", "tss"),
   prune_tree = TRUE
 )
 }
 \arguments{
 \item{otu}{samples x taxa matrix.}
 
-\item{tree}{phylo tree with tips matching taxa.}
+\item{tree}{\code{phylo} tree with tips matching taxa, or a named symmetric
+phylogenetic distance matrix.}
 
 \item{alpha}{kernel bandwidth (>0).}
 
@@ -34,9 +35,10 @@ phymapnet_fit(
 
 \item{th_sparsity}{quantile level for sparsification (e.g., 0.95).}
 
-\item{normalization}{"log","gmpr","clr","tss".}
+\item{normalization}{\code{"log"}, \code{"clr"}, or \code{"tss"}.}
 
-\item{prune_tree}{prune tree tips not in OTU.}
+\item{prune_tree}{prune tree tips not in OTU when \code{tree} is a phylogenetic
+tree; distance matrices are aligned directly.}
 }
 \value{
 A list with precision_map, adjacency, threshold, taxa, dist, kernel_mat.

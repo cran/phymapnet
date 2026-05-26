@@ -4,16 +4,17 @@
 #' returns edge reliability as selection frequency under fixed sparsification threshold.
 #'
 #' @param otu samples x taxa matrix.
-#' @param tree phylo tree.
+#' @param tree `phylo` tree, or a named symmetric phylogenetic distance matrix.
 #' @param th_fixed fixed quantile threshold for sparsification across all models (e.g., 0.95).
 #' @param alpha_range numeric vector.
 #' @param k_range integer vector.
 #' @param epsilon1_range numeric vector.
 #' @param epsilon2_range numeric vector.
 #' @param kernels character vector: "gaussian" and/or "laplacian".
-#' @param normalizations character vector: subset of c("log","gmpr","clr","tss").
+#' @param normalizations character vector: subset of `c("log","clr","tss")`.
 #' @param consensus_cut reliability cutoff for binary consensus (default 0.5).
-#' @param prune_tree prune tree tips not in OTU.
+#' @param prune_tree prune tree tips not in OTU when `tree` is a phylogenetic
+#'   tree; distance matrices are aligned directly.
 #' @param progress print progress every `progress_every` models.
 #' @param progress_every integer.
 #' @return A list with rel_mat, consensus_mat, edge_list, N_models, grid.
@@ -26,7 +27,7 @@ phymapnet_reliability <- function(
   epsilon1_range = seq(0, 1, by = 0.1),
   epsilon2_range = seq(0, 1, by = 0.1),
   kernels = c("gaussian"),
-  normalizations = c("log","gmpr","clr","tss"),
+  normalizations = c("log","clr","tss"),
   consensus_cut = 0.5,
   prune_tree = TRUE,
   progress = TRUE,
@@ -34,6 +35,14 @@ phymapnet_reliability <- function(
 ) {
   kernels <- intersect(kernels, c("gaussian","laplacian"))
   if (length(kernels) == 0) stop("kernels must include 'gaussian' and/or 'laplacian'.", call. = FALSE)
+  allowed_normalizations <- c("log", "clr", "tss")
+  invalid_normalizations <- setdiff(normalizations, allowed_normalizations)
+  if (length(invalid_normalizations)) {
+    stop("normalizations must be a subset of: 'log', 'clr', 'tss'.", call. = FALSE)
+  }
+  if (length(normalizations) == 0) {
+    stop("normalizations must include at least one method.", call. = FALSE)
+  }
 
   prep <- phymapnet_prepare_inputs(otu, tree, prune = prune_tree)
   otuA <- prep$otu

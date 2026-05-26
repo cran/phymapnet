@@ -34,15 +34,17 @@ sparse_quantile <- function(Isigma_star, quantile_level) {
 #' Fit a single PhyMapNet model
 #'
 #' @param otu samples x taxa matrix.
-#' @param tree phylo tree with tips matching taxa.
+#' @param tree `phylo` tree with tips matching taxa, or a named symmetric
+#'   phylogenetic distance matrix.
 #' @param alpha kernel bandwidth (>0).
 #' @param k neighborhood scaling (integer >= 1). Uses K_neighbors = k * p internally.
 #' @param epsilon1 diagonal jitter for omega_hat.
 #' @param epsilon2 jitter for IB.
 #' @param kernel "gaussian" or "laplacian".
 #' @param th_sparsity quantile level for sparsification (e.g., 0.95).
-#' @param normalization "log","gmpr","clr","tss".
-#' @param prune_tree prune tree tips not in OTU.
+#' @param normalization `"log"`, `"clr"`, or `"tss"`.
+#' @param prune_tree prune tree tips not in OTU when `tree` is a phylogenetic
+#'   tree; distance matrices are aligned directly.
 #' @return A list with precision_map, adjacency, threshold, taxa, dist, kernel_mat.
 #' @export
 phymapnet_fit <- function(
@@ -53,7 +55,7 @@ phymapnet_fit <- function(
   epsilon2 = 0,
   kernel = c("gaussian","laplacian"),
   th_sparsity = 0.95,
-  normalization = c("log","gmpr","clr","tss"),
+  normalization = c("log","clr","tss"),
   prune_tree = TRUE
 ) {
   kernel <- match.arg(kernel)

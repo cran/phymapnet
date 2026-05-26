@@ -9,14 +9,17 @@ phymapnet_prepare_inputs(otu, tree, prune = TRUE)
 \arguments{
 \item{otu}{A samples x taxa count/abundance matrix (rownames=samples, colnames=taxa).}
 
-\item{tree}{A phylo object with tip labels as taxa names.}
+\item{tree}{A \code{phylo} object with tip labels as taxa names, or a named,
+symmetric taxa x taxa phylogenetic distance matrix.}
 
-\item{prune}{Logical; if TRUE, prunes tree tips not found in OTU.}
+\item{prune}{Logical; if TRUE and \code{tree} is a \code{phylo} object, prunes tree
+tips not found in OTU before distances are computed. Input taxa are always
+aligned to their shared set.}
 }
 \value{
 A list with otu (aligned), dist (aligned), taxa.
 }
 \description{
-Computes the patristic distance matrix from a phylogenetic tree and aligns
-taxa between the OTU table and the tree.
+Computes a patristic distance matrix from a phylogenetic tree, or validates
+a supplied phylogenetic distance matrix, then aligns taxa to the OTU table.
 }
